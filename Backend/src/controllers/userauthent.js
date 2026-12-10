@@ -124,4 +124,20 @@ const login=async(req,res)=>{
     }
 }
 
-export {register,login};
+
+const logout=async(req,res)=>{
+    try{
+
+
+res.clearCookie("token",{
+    httpOnly:true,
+    sameSite:"lax"
+    
+})
+     res.status(200).send("Successfully logged out");
+    }
+    catch(err){
+      res.status(500).send("Error "+err.message);
+    }
+}
+export {register,login,logout};

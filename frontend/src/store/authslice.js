@@ -52,6 +52,28 @@ export const checkAuth = createAsyncThunk(
   }
 );
 
+export const logoutUser=createAsyncThunk(
+  "auth/logout",
+  async(_,{rejectWithValue})=>{
+
+    try{
+      await axiosClient.post("/user/logout");
+
+
+      return null;
+    }
+    catch(error){
+      return rejectWithValue(
+        error.response?.data
+      )
+    }
+  }
+)
+
+
+
+
+
 const authSlice = createSlice({
   name: "auth",
 
@@ -130,6 +152,25 @@ const authSlice = createSlice({
     state.error = null;
 })
 
+// ================= LOGOUT =================
+
+.addCase(logoutUser.pending,(state)=>{
+  state.loading=true;
+  state.error=null;
+})
+
+.addCase(logoutUser.fulfilled,(state)=>{
+  state.loading=false;
+  state.error=null;
+  state.user=null;
+  state.isAuthenticated=false;
+})
+.addCase(loginUser.rejected,(state,action)=>{
+  state.loading=false;
+  state.user=null;
+  state.isAuthenticated=false;
+  state.error=action.payload?.messaage||"Something went wrong"
+})
   }
 })
 
