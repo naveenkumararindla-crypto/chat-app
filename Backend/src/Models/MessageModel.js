@@ -1,26 +1,37 @@
 import mongoose, { Schema } from "mongoose";
 
-const Message=new Schema({
-    sender:{
-     type: mongoose.Schema.Types.ObjectId, 
-        ref: "User" 
-    },
-    content:{
-        type:String,
-
-
+const MessageSchema = new Schema(
+  {
+    sender: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
 
-      chat: { 
-        type: mongoose.Schema.Types.ObjectId, 
+    content: {
+      type: String,
+      trim: true,
+      required: true,
+    },
 
-        ref: "Chat" },
-    readBy: [{
-         type: mongoose.Schema.Types.ObjectId, 
-         
-        ref: "User" }],
+    chat: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Chat",
+      required: true,
+    },
+
+    readBy: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
+  {
+    timestamps: true,
+  }
+);
 
-{
-    timestamps:true,
-})
+const Message = mongoose.model("Message", MessageSchema);
+
+export default Message;
